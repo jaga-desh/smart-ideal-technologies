@@ -1,0 +1,60 @@
+import { AppWindow, Braces, Layers3, Monitor, MousePointer2, PanelsTopLeft, Server } from 'lucide-react';
+
+export const services = [
+  {
+    number: '01',
+    title: 'Web Design and Development',
+    description: 'Design and develop websites shaped around a client’s business goals and target audience.',
+    icon: Monitor,
+    tag: 'Web design + development',
+    benefit: 'Bring visual design and web development together around the intended audience.',
+  },
+  {
+    number: '02',
+    title: 'Application Design and Development',
+    description: 'Create visually appealing, user-friendly application experiences guided by the project’s goals.',
+    icon: AppWindow,
+    tag: 'Application design',
+    benefit: 'Connect application design and development to the business goal and target audience.',
+  },
+  {
+    number: '03',
+    title: 'UI/UX Design',
+    description: 'Use user research, design thinking, visual design, and prototyping to shape user experiences.',
+    icon: MousePointer2,
+    tag: 'Research + experience',
+    benefit: 'Use audience and usability considerations to guide interface decisions.',
+  },
+  {
+    number: '04',
+    title: 'Front-end Development',
+    description: 'Build the user-facing parts of websites and applications, including responsive, interactive interfaces with React.',
+    icon: PanelsTopLeft,
+    tag: 'Web interfaces',
+    benefit: 'Support responsive and engaging front-end experiences.',
+  },
+  {
+    number: '05',
+    title: 'Symfony Backend Development',
+    description: 'Develop application back ends with Symfony’s MVC architecture and framework components.',
+    icon: Server,
+    tag: 'Symfony + back end',
+    benefit: 'Provide a structured foundation for feature-rich web applications.',
+  },
+  {
+    number: '06',
+    title: 'React Development',
+    description: 'Build dynamic, interactive front-end experiences with React’s component-based approach.',
+    icon: Braces,
+    tag: 'React interfaces',
+    benefit: 'Create responsive interfaces and interactive application experiences.',
+  },
+  {
+    number: '07',
+    title: 'Full-stack Development',
+    description: 'Connect front-end and back-end development across an application using Symfony and React expertise.',
+    icon: Layers3,
+    tag: 'Front end + back end',
+    benefit: 'Coordinate application functionality across the front end and back end.',
+  },
+];

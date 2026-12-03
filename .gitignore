@@ -1,0 +1,44 @@
+node_modules/
+dist/
+.local-mysql/
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+coverage/
+.DS_Store
+Thumbs.db
+
+# Logs, temporary files, and runtime process files
+logs/
+*.log
+*.tmp
+*.temp
+*.pid
+*.pid.lock
+
+# Private keys and certificate bundles
+*.key
+*.pem
+*.p12
+*.pfx
+*.p8
+*.ppk
+*.jks
+*.keystore
+
+# Local database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.bak
+
+# Local Vercel project metadata
+.vercel/
+
+# Visual QA screenshots are local review artifacts
+qa-evidence/
