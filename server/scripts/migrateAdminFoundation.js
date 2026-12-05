@@ -34,6 +34,9 @@ async function applyLeastPrivilegeGrants(adminConnection) {
     `GRANT SELECT, UPDATE (last_login_at) ON ${schema}.${quoteIdentifier('admin_users')} TO ${account}`,
   );
   await adminConnection.query(
+    `GRANT SELECT, INSERT, DELETE ON ${schema}.${quoteIdentifier('contact_submissions')} TO ${account}`,
+  );
+  await adminConnection.query(
     `GRANT SELECT, INSERT, UPDATE, DELETE ON ${schema}.${quoteIdentifier('admin_sessions')} TO ${account}`,
   );
   await adminConnection.query(

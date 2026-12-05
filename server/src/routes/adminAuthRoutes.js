@@ -9,6 +9,10 @@ import {
 import { adminSessionClearCookieOptions, adminSessionCookieName } from '../config/adminSession.js';
 import { requireAdmin, requireCsrf } from '../middleware/adminSecurity.js';
 import {
+  deleteContactSubmission,
+  listContactSubmissions,
+} from '../controllers/adminContactSubmissionController.js';
+import {
   getAdminBusinessHours,
   getAdminCompanyProfile,
   saveAdminBusinessHours,
@@ -43,5 +47,7 @@ router.get('/business-hours', requireAdmin, getAdminBusinessHours);
 router.put('/business-hours', requireAdmin, requireCsrf, saveAdminBusinessHours);
 router.get('/homepage-statistics', requireAdmin, getAdminHomepageStatistics);
 router.put('/homepage-statistics', requireAdmin, requireCsrf, saveAdminHomepageStatistics);
+router.get('/contact-submissions', requireAdmin, listContactSubmissions);
+router.delete('/contact-submissions/:id', requireAdmin, requireCsrf, deleteContactSubmission);
 
 export default router;

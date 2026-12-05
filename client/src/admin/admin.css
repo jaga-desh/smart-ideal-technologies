@@ -78,6 +78,8 @@
 .admin-notice p { margin: 0; }
 .admin-notice-success { border-color: #c8dfc0; color: #2d5733; background: #f0f7ed; }
 .admin-notice-error { border-color: #e8c9c9; color: #8f2929; background: #fff5f4; }
+.admin-button-danger { border-color: #e4c9c9; color: #8f2929; background: #fff; }
+.admin-button-danger:hover:not(:disabled) { border-color: #c98c8c; background: #fff5f4; }
 .admin-inline-button { padding: 4px 8px; border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; }
 .admin-loading, .admin-state-screen { display: grid; min-height: 45vh; place-content: center; justify-items: center; gap: 16px; padding: 24px; color: #5e6c63; text-align: center; }
 .admin-public-note { display: flex; align-items: center; gap: 7px; margin: 19px 0 0; color: #68766c; font-size: 11px; }
@@ -98,6 +100,41 @@
 .statistics-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .statistics-loading { min-height: 180px; }
 
+.submission-filter-form { display: grid; grid-template-columns: minmax(200px, 1.7fr) repeat(2, minmax(135px, .8fr)) auto; align-items: end; gap: 14px; }
+.submission-filter-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.submission-detail { border-color: #cfdcc8; }
+.submission-detail-heading, .submission-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.submission-detail-heading { margin-bottom: 20px; }
+.submission-detail-heading h2 { margin: 6px 0 0; font-family: var(--font-display); font-size: 23px; letter-spacing: -.035em; }
+.submission-detail-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 24px; margin: 0; }
+.submission-detail-meta > div { min-width: 0; }
+.submission-detail-meta dt { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; color: #68766c; font-size: 11px; font-weight: 700; }
+.submission-detail-meta dd { margin: 0; color: var(--ink); font-size: 13px; overflow-wrap: anywhere; }
+.submission-detail-meta a, .submission-item-heading a { color: var(--forest); text-decoration: underline; text-decoration-color: #b2c5ae; text-underline-offset: 3px; }
+.submission-full-message { margin-top: 22px; padding-top: 17px; border-top: 1px solid #e5ebe3; }
+.submission-full-message h3 { margin: 0 0 8px; color: #526258; font-size: 12px; }
+.submission-full-message p { margin: 0; color: #33483b; font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.submission-results > .submission-results-heading .admin-card-heading { margin-bottom: 0; }
+.submission-loading { min-height: 160px; }
+.submission-empty { display: grid; min-height: 190px; place-content: center; justify-items: center; padding: 24px; text-align: center; }
+.submission-empty > span { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; color: var(--forest); background: #f0f5eb; }
+.submission-empty h3 { margin: 13px 0 5px; font-family: var(--font-display); font-size: 18px; }
+.submission-empty p { margin: 0; color: #68766c; font-size: 12px; }
+.submission-list { display: grid; margin-top: 4px; }
+.submission-item { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 22px; padding: 20px 0; border-top: 1px solid #e8ece7; }
+.submission-item-main { min-width: 0; flex: 1; }
+.submission-item-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.submission-item-heading h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; letter-spacing: -.02em; }
+.submission-item-heading a { font-size: 12px; overflow-wrap: anywhere; }
+.submission-item-heading time { flex: 0 0 auto; color: #68766c; font-size: 11px; }
+.submission-item-summary { display: -webkit-box; max-width: 70ch; margin: 12px 0 9px; overflow: hidden; color: #526258; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.submission-item-summary strong { color: #33483b; }
+.submission-item-meta { display: flex; flex-wrap: wrap; gap: 12px; color: #68766c; font-size: 11px; }
+.submission-item-meta span { display: inline-flex; align-items: center; gap: 5px; overflow-wrap: anywhere; }
+.submission-item-actions { display: flex; flex: 0 0 auto; flex-direction: column; gap: 7px; }
+.submission-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; padding-top: 16px; border-top: 1px solid #e8ece7; color: #68766c; font-size: 11px; }
+.submission-pagination > div { display: flex; gap: 8px; }
+.submission-pagination .admin-button { min-height: 36px; }
 
 @media (max-width: 760px) {
   .admin-topbar-inner { width: min(100% - 2rem, 76rem); min-height: 68px; gap: 12px; }
@@ -110,6 +147,9 @@
   .admin-hours-row { grid-template-columns: minmax(90px, .55fr) minmax(160px, .8fr) minmax(210px, 1.4fr); gap: 10px; }
   .admin-time-fields { flex-wrap: wrap; gap: 7px; }
   .admin-time-fields input { min-width: 96px; }
+  .submission-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .submission-search-field { grid-column: 1 / -1; }
+  .submission-filter-actions { grid-column: 1 / -1; }
   .statistics-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -140,7 +180,21 @@
   .admin-time-fields label:nth-of-type(2) { margin-top: 4px; }
   .admin-footer { align-items: flex-start; flex-direction: column; padding: 15px 12px; }
   .admin-notice { align-items: flex-start; flex-direction: column; }
+  .submission-filter-form { grid-template-columns: 1fr; }
+  .submission-search-field, .submission-filter-actions { grid-column: auto; }
   .statistics-fields { grid-template-columns: 1fr; }
+  .submission-filter-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .submission-filter-actions .admin-button { padding-inline: 9px; }
+  .submission-item { align-items: stretch; flex-direction: column; gap: 14px; }
+  .submission-item-heading { flex-direction: column; gap: 6px; }
+  .submission-item-heading time { font-size: 10px; }
+  .submission-item-actions { flex-direction: row; flex-wrap: wrap; }
+  .submission-item-actions .admin-button { flex: 1 1 auto; }
+  .submission-detail-heading { align-items: flex-start; flex-direction: column; }
+  .submission-detail-meta { grid-template-columns: 1fr; gap: 12px; }
+  .submission-pagination { align-items: flex-start; flex-direction: column; }
+  .submission-pagination > div { width: 100%; }
+  .submission-pagination .admin-button { flex: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

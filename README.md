@@ -68,6 +68,14 @@ The additive `database/migrations/001_admin_foundation.sql` migration creates th
 
 The runtime account uses `SELECT` on `admin_users`, `INSERT` on `admin_login_events` and `contact_submissions`, `SELECT`/`INSERT`/`UPDATE` on company profile and business hours, and `SELECT`/`INSERT`/`UPDATE`/`DELETE` on admin sessions. Successful logins append an event; the API does not update `admin_users.last_login_at` and does not need `UPDATE` on `admin_users`. The existing column remains in the schema for compatibility.
 
+For an existing TiDB runtime account, a database administrator must add the contact-submission privileges through the approved database access process before enabling the admin page:
+
+```sql
+GRANT SELECT, INSERT, DELETE ON smart_ideal_db.contact_submissions TO '<runtime_user>'@'<runtime_host>';
+```
+
+Replace both account placeholders with the exact existing runtime account identity. This grants no access to other tables; do not grant these permissions to a public or read-only database identity.
+
 The first administrator is provisioned locally with `npm.cmd run admin:provision --workspace server`. This command is local-only and uses a separate local administrative database connection. Do not grant the runtime account `INSERT` on `admin_users`; for TiDB Cloud, use a separately controlled provisioning identity with only the permissions needed for first-account setup.
 
 TiDB v8.5.3 does not support column-level privileges, so runtime grants must be table-level. The migration helper uses table-level grants and does not grant `UPDATE` on `admin_users`. For TiDB Cloud, the helper's administrative connection intentionally refuses non-local hosts; apply the reviewed DDL and grants through the provider's approved database-administration process. Before creating `company_business_hours`, an authorized TiDB administrator must enable the GLOBAL `tidb_enable_check_constraint` setting if it is off; the CHECK constraints are otherwise not enforced. Do not make that cluster-wide setting change without database-owner approval.

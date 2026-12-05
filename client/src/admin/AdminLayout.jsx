@@ -1,4 +1,4 @@
-import { BarChart3, ExternalLink, LogOut, Settings } from 'lucide-react';
+import { BarChart3, ExternalLink, FileText, LogOut, Settings } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 
 export default function AdminLayout({ adminName, onLogout, loggingOut, active, children }) {
@@ -25,6 +25,9 @@ export default function AdminLayout({ adminName, onLogout, loggingOut, active, c
       <nav className="admin-nav" aria-label="Admin sections">
         <NavLink to="/admin" end className={active === 'settings' ? 'admin-nav-link is-active' : 'admin-nav-link'} aria-current={active === 'settings' ? 'page' : undefined}>
           <Settings size={16} aria-hidden="true" /> Company settings
+        </NavLink>
+        <NavLink to="/admin/submissions" className={active === 'submissions' ? 'admin-nav-link is-active' : 'admin-nav-link'} aria-current={active === 'submissions' ? 'page' : undefined}>
+          <FileText size={16} aria-hidden="true" /> Form Submissions
         </NavLink>
         <NavLink to="/admin/statistics" className={active === 'statistics' ? 'admin-nav-link is-active' : 'admin-nav-link'} aria-current={active === 'statistics' ? 'page' : undefined}>
           <BarChart3 size={16} aria-hidden="true" /> Homepage Statistics
