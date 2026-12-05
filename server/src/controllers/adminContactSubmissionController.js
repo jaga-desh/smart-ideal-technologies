@@ -37,7 +37,10 @@ function sendInvalidQuery(res, parsed) {
 
 export function createAdminContactSubmissionHandlers({ database = pool } = {}) {
   async function listContactSubmissions(req, res, next) {
-    const parsed = adminContactSubmissionQuerySchema.safeParse(req.query);
+    // This schema accepts only query-string filters. Keep Express request metadata
+    // such as `path` out of the strict query object.
+    const query = req.query ?? {};
+    const parsed = adminContactSubmissionQuerySchema.safeParse(query);
     if (!parsed.success) return sendInvalidQuery(res, parsed);
 
     const { q, from, to, page } = parsed.data;

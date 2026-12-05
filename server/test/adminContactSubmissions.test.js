@@ -19,10 +19,12 @@ const priorEnvironment = new Map(
 Object.assign(process.env, testEnvironment);
 const [
   { createAdminContactSubmissionHandlers, parseStoredContactMessage },
+  { adminContactSubmissionQuerySchema },
   { requireAdmin, requireCsrf },
   { default: app },
 ] = await Promise.all([
   import('../src/controllers/adminContactSubmissionController.js'),
+  import('../src/validators/adminContactSubmissionSchema.js'),
   import('../src/middleware/adminSecurity.js'),
   import('../src/app.js'),
 ]);
@@ -89,6 +91,36 @@ test('submission listing validates filters, uses bound SQL values, and orders ne
   assert.deepEqual(calls[0].values, ['100%_safe', '2026-01-01 00:00:00', '2026-01-31 00:00:00']);
   assert.match(calls[1].sql, /ORDER BY created_at DESC, id DESC/u);
   assert.deepEqual(calls[1].values, ['100%_safe', '2026-01-01 00:00:00', '2026-01-31 00:00:00', 25, 25]);
+});
+
+test('submission listing validates only req.query, not Express request path metadata', async () => {
+  const req = {
+    path: '/api/admin/contact-submissions',
+    query: { q: '', from: '', to: '', page: '1' },
+  };
+  const pathLeakParse = adminContactSubmissionQuerySchema.safeParse({
+    path: req.path,
+    ...req.query,
+  });
+  assert.equal(pathLeakParse.success, false);
+  assert.equal(pathLeakParse.error.issues[0].message, 'Unrecognized key: "path"');
+
+  const handlers = createAdminContactSubmissionHandlers({
+    database: {
+      async execute(sql) {
+        if (sql.includes('COUNT(*)')) return [[{ total: '0' }], []];
+        return [[], []];
+      },
+    },
+  });
+  const res = makeResponse();
+  await handlers.listContactSubmissions(req, res, (error) => { throw error; });
+
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, {
+    submissions: [],
+    pagination: { page: 1, pageSize: 25, total: 0, totalPages: 0 },
+  });
 });
 
 test('empty or omitted search and date filters load all submissions without WHERE clauses', async () => {
