@@ -34,9 +34,9 @@ function toDateTimeAttribute(value) {
 
 function buildListPath(page, filters) {
   const params = new URLSearchParams();
-  if (filters.q.trim()) params.set('q', filters.q.trim());
-  if (filters.from) params.set('from', filters.from);
-  if (filters.to) params.set('to', filters.to);
+  params.set('q', filters.q.trim());
+  params.set('from', filters.from);
+  params.set('to', filters.to);
   params.set('page', String(page));
   return `/api/admin/contact-submissions?${params.toString()}`;
 }

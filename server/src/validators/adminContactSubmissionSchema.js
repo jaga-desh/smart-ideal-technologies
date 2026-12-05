@@ -16,7 +16,7 @@ function isCalendarDate(value) {
 const optionalDate = z.preprocess(
   (value) => value === '' ? undefined : value,
   z.string().refine(isCalendarDate, 'Use a valid date in YYYY-MM-DD format.').optional(),
-);
+).optional();
 
 export const adminContactSubmissionQuerySchema = z.object({
   q: z.preprocess(
@@ -26,7 +26,7 @@ export const adminContactSubmissionQuerySchema = z.object({
       .max(100, 'Search must be 100 characters or fewer.')
       .refine((value) => !/[\u0000-\u001f\u007f]/u.test(value), 'Search contains unsupported characters.')
       .optional(),
-  ),
+  ).optional(),
   from: optionalDate,
   to: optionalDate,
   page: z.preprocess(

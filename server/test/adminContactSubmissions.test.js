@@ -91,6 +91,36 @@ test('submission listing validates filters, uses bound SQL values, and orders ne
   assert.deepEqual(calls[1].values, ['100%_safe', '2026-01-01 00:00:00', '2026-01-31 00:00:00', 25, 25]);
 });
 
+test('empty or omitted search and date filters load all submissions without WHERE clauses', async () => {
+  for (const query of [
+    { page: '1' },
+    { q: '', from: '', to: '', page: '1' },
+  ]) {
+    const calls = [];
+    const database = {
+      async execute(sql, values) {
+        calls.push({ sql, values });
+        if (sql.includes('COUNT(*)')) return [[{ total: '2' }], []];
+        return [[
+          { id: '2', name: 'New Customer', email: 'new@example.test', company: null, service: null, message: 'Latest enquiry', created_at: '2026-01-02T03:04:05.000Z' },
+          { id: '1', name: 'Earlier Customer', email: 'earlier@example.test', company: null, service: null, message: 'Earlier enquiry', created_at: '2026-01-01T03:04:05.000Z' },
+        ], []];
+      },
+    };
+    const handlers = createAdminContactSubmissionHandlers({ database });
+    const res = makeResponse();
+    await handlers.listContactSubmissions({ query }, res, (error) => { throw error; });
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.pagination.total, 2);
+    assert.deepEqual(res.body.submissions.map(({ id }) => id), ['2', '1']);
+    assert.doesNotMatch(calls[0].sql, /\sWHERE\s/u);
+    assert.doesNotMatch(calls[1].sql, /\sWHERE\s/u);
+    assert.deepEqual(calls[0].values, []);
+    assert.deepEqual(calls[1].values, [25, 0]);
+  }
+});
+
 test('invalid calendar dates and reversed date ranges are rejected before querying', async () => {
   let queryCount = 0;
   const handlers = createAdminContactSubmissionHandlers({
