@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Building2, Clock3, ExternalLink, LogOut, MapPin, Save } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { ArrowUpRight, Building2, Clock3, MapPin, Save } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { adminApiRequest } from './adminApi.js';
 import { useAdminAuth } from './AdminAuth.jsx';
+import AdminLayout from './AdminLayout.jsx';
 import './admin.css';
 
 const blankProfile = {
@@ -73,28 +74,6 @@ function validateBusinessHours(hours) {
     }
   }
   return errors;
-}
-
-function AdminHeader({ onLogout, loggingOut, adminName }) {
-  return (
-    <header className="admin-topbar">
-      <div className="admin-topbar-inner">
-        <Link className="admin-brand" to="/admin" aria-label="Smart Ideal Technologies admin dashboard">
-          <span className="admin-brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>
-          <span><strong>Smart Ideal Technologies</strong><small>ADMINISTRATION</small></span>
-        </Link>
-        <div className="admin-topbar-actions">
-          <span className="admin-account-name">Signed in as <strong>{adminName}</strong></span>
-          <Link className="admin-public-link" to="/" target="_blank" rel="noreferrer">
-            Public site <ExternalLink size={14} aria-hidden="true" />
-          </Link>
-          <button className="admin-button admin-button-quiet" type="button" onClick={onLogout} disabled={loggingOut}>
-            <LogOut size={16} aria-hidden="true" /> {loggingOut ? 'Signing out…' : 'Log out'}
-          </button>
-        </div>
-      </div>
-    </header>
-  );
 }
 
 export default function AdminDashboard() {
@@ -231,9 +210,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="admin-page">
-      <a className="skip-link" href="#admin-main">Skip to dashboard</a>
-      <AdminHeader onLogout={logout} loggingOut={loggingOut} adminName={auth.admin?.username || 'Administrator'} />
+    <AdminLayout active="settings" adminName={auth.admin?.username || 'Administrator'} onLogout={logout} loggingOut={loggingOut}>
       <main className="admin-main" id="admin-main">
         <div className="admin-page-heading">
           <div>
@@ -323,7 +300,6 @@ export default function AdminDashboard() {
           </>
         )}
       </main>
-      <footer className="admin-footer"><span>Smart Ideal Technologies administration</span><Link to="/">Return to public site <ArrowUpRight size={14} aria-hidden="true" /></Link></footer>
-    </div>
+    </AdminLayout>
   );
 }

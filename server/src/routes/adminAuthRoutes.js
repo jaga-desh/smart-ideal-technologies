@@ -14,6 +14,10 @@ import {
   saveAdminBusinessHours,
   saveAdminCompanyProfile,
 } from '../controllers/companyProfileController.js';
+import {
+  getAdminHomepageStatistics,
+  saveAdminHomepageStatistics,
+} from '../controllers/homepageStatisticsController.js';
 
 const router = Router();
 
@@ -37,5 +41,7 @@ router.get('/company-profile', requireAdmin, getAdminCompanyProfile);
 router.put('/company-profile', requireAdmin, requireCsrf, saveAdminCompanyProfile);
 router.get('/business-hours', requireAdmin, getAdminBusinessHours);
 router.put('/business-hours', requireAdmin, requireCsrf, saveAdminBusinessHours);
+router.get('/homepage-statistics', requireAdmin, getAdminHomepageStatistics);
+router.put('/homepage-statistics', requireAdmin, requireCsrf, saveAdminHomepageStatistics);
 
 export default router;

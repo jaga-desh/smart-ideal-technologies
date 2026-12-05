@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import contactRoutes, { contactLimiter } from './routes/contactRoutes.js';
 import adminAuthRoutes from './routes/adminAuthRoutes.js';
 import { getPublicCompanyProfile } from './controllers/companyProfileController.js';
+import { getPublicHomepageStatistics } from './controllers/homepageStatisticsController.js';
 import { adminSessionMiddleware } from './config/adminSession.js';
 import pool from './config/database.js';
 import { env } from './config/env.js';
@@ -38,6 +39,7 @@ app.get('/api/health', async (_req, res) => {
   });
 });
 app.get('/api/company-profile', getPublicCompanyProfile);
+app.get('/api/homepage-statistics', getPublicHomepageStatistics);
 
 app.use('/api/contact', contactLimiter);
 app.use(express.json({ limit: '20kb', strict: true }));

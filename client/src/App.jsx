@@ -12,6 +12,7 @@ const Services = lazy(() => import('./pages/Services.jsx'));
 const Contact = lazy(() => import('./pages/Contact.jsx'));
 const AdminLogin = lazy(() => import('./admin/AdminLogin.jsx'));
 const AdminDashboard = lazy(() => import('./admin/AdminDashboard.jsx'));
+const AdminStatistics = lazy(() => import('./admin/AdminStatistics.jsx'));
 
 function NotFound() {
   return (
@@ -63,6 +64,14 @@ function AdminDashboardRoute() {
   );
 }
 
+function AdminStatisticsRoute() {
+  return (
+    <AdminAuthProvider>
+      <ProtectedAdminRoute><AdminStatistics /></ProtectedAdminRoute>
+    </AdminAuthProvider>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -79,6 +88,7 @@ export default function App() {
           </Route>
           <Route path="/admin/login" element={<AdminLoginRoute />} />
           <Route path="/admin" element={<AdminDashboardRoute />} />
+          <Route path="/admin/statistics" element={<AdminStatisticsRoute />} />
         </Routes>
       </Suspense>
     </>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -55,10 +56,10 @@ const technologyGroups = [
   { title: 'Front-end development', tools: ['React', 'Component-based interfaces', 'Interactive experiences'] },
 ];
 
-const statisticPlaceholders = [
-  { label: 'Years in operation' },
-  { label: 'Projects delivered' },
-  { label: 'Clients supported' },
+const statisticFields = [
+  { key: 'yearsInOperation', label: 'Years in operation' },
+  { key: 'projectsDelivered', label: 'Projects delivered' },
+  { key: 'clientsSupported', label: 'Clients supported' },
 ];
 
 function HomeTechnologyVisual() {
@@ -96,6 +97,27 @@ function HomeTechnologyVisual() {
 
 export default function Home() {
   const { profile } = useCompanyProfile();
+  const [statistics, setStatistics] = useState({
+    yearsInOperation: null,
+    projectsDelivered: null,
+    clientsSupported: null,
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/homepage-statistics', { cache: 'no-store', signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Homepage statistics are unavailable.');
+        return response.json();
+      })
+      .then((result) => {
+        setStatistics((current) => ({ ...current, ...result.statistics }));
+      })
+      .catch(() => {
+        // Keep the pending labels if the statistics API is temporarily unavailable.
+      });
+    return () => controller.abort();
+  }, []);
 
   return (
     <>
@@ -173,14 +195,14 @@ export default function Home() {
         <div className="container home-stats-layout">
           <div>
             <span className="eyebrow">COMPANY FACTS</span>
-            <h2 id="home-stats-title">Figures to be confirmed.</h2>
-            <p>These placeholders are intentional and can be replaced when the company approves its figures.</p>
+            <h2 id="home-stats-title">Company statistics.</h2>
+            <p>Figures shown here are maintained by the company.</p>
           </div>
           <dl className="home-stats-grid">
-            {statisticPlaceholders.map(({ label }) => (
+            {statisticFields.map(({ key, label }) => (
               <div className="home-stat-card" key={label}>
                 <dt>{label}</dt>
-                <dd>Pending</dd>
+                <dd>{statistics[key] == null ? 'Pending' : statistics[key].toLocaleString()}</dd>
               </div>
             ))}
           </dl>
