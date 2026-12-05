@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { ArrowUpRight, Building2, CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useCompanyProfile } from '../context/useCompanyProfile.js';
 import { SITE_NAME } from '../seoConfig.js';
 
@@ -61,7 +61,7 @@ export default function Contact() {
   const submitLock = useRef(false);
   const mapEmbedUrl = getGoogleMapsEmbedUrl(profile?.googleMapsEmbedUrl)
     || (profileConfigured ? '' : configuredMapEmbedUrl);
-  const companyName = SITE_NAME;
+  const companyName = profile?.companyName?.trim() || SITE_NAME;
   const address = [profile?.addressLine1, profile?.addressLine2, profile?.city, profile?.region, profile?.postalCode, profile?.country]
     .map((part) => part?.trim())
     .filter(Boolean)
@@ -169,6 +169,13 @@ export default function Contact() {
             <section className="contact-info" aria-label="Company contact information">
               <h2>Contact information</h2>
               <div className="contact-details">
+              <div className="contact-detail">
+  <span aria-hidden="true"><Building2 size={18} /></span>
+  <div>
+    <small>COMPANY NAME</small>
+    <b>{companyName}</b>
+  </div>
+</div>
                 <div className="contact-detail"><span aria-hidden="true"><Mail size={18} /></span><div><small>EMAIL ADDRESS</small>{profile?.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : <b>To be confirmed by the company.</b>}</div></div>
                 <div className="contact-detail"><span aria-hidden="true"><Phone size={18} /></span><div><small>PHONE NUMBER</small>{profile?.phone ? <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}>{profile.phone}</a> : <b>To be confirmed by the company.</b>}</div></div>
                 <div className="contact-detail"><span aria-hidden="true"><MapPin size={18} /></span><div><small>LOCATION</small><b>{address || 'Address to be confirmed.'}</b></div></div>
