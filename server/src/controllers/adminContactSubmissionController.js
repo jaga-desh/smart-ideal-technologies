@@ -64,6 +64,9 @@ export function createAdminContactSubmissionHandlers({ database = pool } = {}) {
       values.push(`${to} 00:00:00`);
     }
     const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
+    // PAGE_SIZE is server-controlled and page is a validated integer, so pagination
+    // can be emitted as integer literals instead of prepared LIMIT/OFFSET binds.
+    const offset = (page - 1) * PAGE_SIZE;
 
     try {
       const [[countRow], [rows]] = await Promise.all([
@@ -72,8 +75,8 @@ export function createAdminContactSubmissionHandlers({ database = pool } = {}) {
           `SELECT CAST(id AS CHAR) AS id, name, email, company, service, message, created_at
            FROM contact_submissions${where}
            ORDER BY created_at DESC, id DESC
-           LIMIT ? OFFSET ?`,
-          [...values, PAGE_SIZE, (page - 1) * PAGE_SIZE],
+           LIMIT ${PAGE_SIZE} OFFSET ${offset}`,
+          values,
         ),
       ]);
       const total = Number(countRow[0]?.total ?? 0);

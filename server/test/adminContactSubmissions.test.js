@@ -90,7 +90,8 @@ test('submission listing validates filters, uses bound SQL values, and orders ne
   assert.doesNotMatch(calls[0].sql, /100%_safe/u);
   assert.deepEqual(calls[0].values, ['100%_safe', '2026-01-01 00:00:00', '2026-01-31 00:00:00']);
   assert.match(calls[1].sql, /ORDER BY created_at DESC, id DESC/u);
-  assert.deepEqual(calls[1].values, ['100%_safe', '2026-01-01 00:00:00', '2026-01-31 00:00:00', 25, 25]);
+  assert.match(calls[1].sql, /LIMIT 25 OFFSET 25\s*$/u);
+  assert.deepEqual(calls[1].values, ['100%_safe', '2026-01-01 00:00:00', '2026-01-31 00:00:00']);
 });
 
 test('submission listing validates only req.query, not Express request path metadata', async () => {
@@ -148,8 +149,39 @@ test('empty or omitted search and date filters load all submissions without WHER
     assert.deepEqual(res.body.submissions.map(({ id }) => id), ['2', '1']);
     assert.doesNotMatch(calls[0].sql, /\sWHERE\s/u);
     assert.doesNotMatch(calls[1].sql, /\sWHERE\s/u);
+    assert.match(calls[1].sql, /LIMIT 25 OFFSET 0\s*$/u);
     assert.deepEqual(calls[0].values, []);
-    assert.deepEqual(calls[1].values, [25, 0]);
+    assert.deepEqual(calls[1].values, []);
+  }
+});
+
+test('pagination uses server-derived integer literals while keeping each filter bound', async () => {
+  const cases = [
+    { query: { page: '1' }, expectedOffset: 0, expectedValues: [] },
+    { query: { q: 'Ada Lovelace', page: '2' }, expectedOffset: 25, expectedValues: ['Ada Lovelace'] },
+    { query: { from: '2026-03-01', page: '3' }, expectedOffset: 50, expectedValues: ['2026-03-01 00:00:00'] },
+    { query: { to: '2026-03-31', page: '4' }, expectedOffset: 75, expectedValues: ['2026-03-31 00:00:00'] },
+  ];
+
+  for (const { query, expectedOffset, expectedValues } of cases) {
+    const calls = [];
+    const handlers = createAdminContactSubmissionHandlers({
+      database: {
+        async execute(sql, values) {
+          calls.push({ sql, values });
+          if (sql.includes('COUNT(*)')) return [[{ total: '0' }], []];
+          return [[], []];
+        },
+      },
+    });
+    const res = makeResponse();
+    await handlers.listContactSubmissions({ query }, res, (error) => { throw error; });
+
+    assert.equal(res.statusCode, 200);
+    assert.match(calls[1].sql, new RegExp(`LIMIT 25 OFFSET ${expectedOffset}\\s*$`, 'u'));
+    assert.doesNotMatch(calls[1].sql, /LIMIT\s+\?|OFFSET\s+\?/u);
+    assert.deepEqual(calls[0].values, expectedValues);
+    assert.deepEqual(calls[1].values, expectedValues);
   }
 });
 
