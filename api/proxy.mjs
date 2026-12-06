@@ -8,6 +8,8 @@ const ALLOWED_METHODS = new Set([
   'OPTIONS',
 ]);
 
+const INTERNAL_QUERY_PARAMS = new Set(['__path', 'path']);
+
 const HOP_BY_HOP_HEADERS = new Set([
   'connection',
   'keep-alive',
@@ -129,7 +131,7 @@ function buildTargetUrl(requestUrl, renderOrigin) {
   target.pathname = `/api${encodedSegments.length ? `/${encodedSegments.join('/')}` : ''}`;
   target.search = '';
   for (const [name, value] of requestUrl.searchParams) {
-    if (name !== '__path') target.searchParams.append(name, value);
+    if (!INTERNAL_QUERY_PARAMS.has(name)) target.searchParams.append(name, value);
   }
   return target;
 }
