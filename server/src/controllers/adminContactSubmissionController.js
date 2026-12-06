@@ -40,6 +40,11 @@ export function createAdminContactSubmissionHandlers({ database = pool } = {}) {
     // This schema accepts only query-string filters. Keep Express request metadata
     // such as `path` out of the strict query object.
     const query = req.query ?? {};
+    console.info('[admin-submissions] query validation input', {
+      objectType: query === null ? 'null' : Array.isArray(query) ? 'array' : typeof query,
+      propertyNames: query !== null && typeof query === 'object' ? Object.keys(query) : [],
+      isReqQuery: query === req.query,
+    });
     const parsed = adminContactSubmissionQuerySchema.safeParse(query);
     if (!parsed.success) return sendInvalidQuery(res, parsed);
 
